@@ -57,7 +57,7 @@ LINE=$(printf '%s\n' "$RAW" | decide)
 [ -z "$LINE" ] && exit 0
 
 IFS=$'\t' read -r NAME BIN BOUT <<< "$LINE"
-STAMP="$STATE_DIR/$NAME"
+STAMP="$STATE_DIR/$(printf '%s' "$NAME" | tr -c 'A-Za-z0-9._-' '_')"
 if [ -f "$STAMP" ] && [ $(( $(date +%s) - $(stat -f %m "$STAMP") )) -lt "$COOLDOWN" ]; then
   exit 0
 fi
@@ -65,5 +65,5 @@ mkdir -p "$STATE_DIR"
 touch "$STAMP"
 
 BODY="$NAME: $(fmt "$BIN") down, $(fmt "$BOUT") up.$(hint "$NAME")"
-osascript -e "display notification \"$BODY\" with title \"Network hog\"" >/dev/null 2>&1
+osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Network hog"' -e 'end run' -- "$BODY" >/dev/null 2>&1
 echo "$(date '+%F %T') $BODY"
