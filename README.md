@@ -83,7 +83,7 @@ This removes the launchd agent. The log and the cooldown files under `~/Library/
 - `nettop` samples bytes in and out per process. Loopback and the Cloudflare WARP tunnel are left out so local traffic is not counted.
 - A short `awk` program sums the samples and picks the heaviest process over the limit.
 - One timestamp file per process name gives the 10 minute cooldown.
-- `osascript` shows the notification. The same line is written to the log.
+- `osascript` shows the notification with the Sosumi alert sound, so it is easy to tell apart from other alerts. The same line is written to the log.
 
 ## Tests
 

@@ -65,5 +65,5 @@ mkdir -p "$STATE_DIR"
 touch "$STAMP"
 
 BODY="$NAME: $(fmt "$BIN") down, $(fmt "$BOUT") up.$(hint "$NAME")"
-osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Network hog"' -e 'end run' -- "$BODY" >/dev/null 2>&1
+osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Network hog" sound name "Sosumi"' -e 'end run' -- "$BODY" >/dev/null 2>&1
 echo "$(date '+%F %T') $BODY"
