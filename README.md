@@ -35,12 +35,12 @@ over those 10 seconds. If two processes are over the limit you are told about th
 Open `net-hog-watch.sh` and change the numbers at the top:
 
 ```bash
-WINDOW=10              # seconds to sample
-FLOOR_DOWN=1048576     # 1 MB/s
-FLOOR_UP=512000        # 500 KB/s
+WINDOW="${WINDOW:-10}"              # seconds to sample
+FLOOR_DOWN="${FLOOR_DOWN:-1048576}" # 1 MB/s
+FLOOR_UP="${FLOOR_UP:-512000}"      # 500 KB/s
 ```
 
-The cooldown is `COOLDOWN=600` further down. Changes take effect on the next run, no reinstall needed.
+Only change the number after the `:-`. The cooldown is `COOLDOWN=600` further down. Changes take effect on the next run, no reinstall needed.
 
 ## Check it is running
 
