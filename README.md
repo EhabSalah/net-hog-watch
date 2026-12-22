@@ -44,10 +44,10 @@ Within about 10 seconds you get a notification naming whatever is busiest at tha
 
 Every minute the tool samples network traffic for 10 seconds. A process is a hog when it averages more than:
 
-- 1 MB/s download, or
-- 500 KB/s upload
+- 300 KB/s download, or
+- 200 KB/s upload
 
-over those 10 seconds. If two processes are over the limit you are told about the heavier one. The same process will not alert again for 10 minutes.
+over those 10 seconds. These defaults suit a connection of around 5 Mbit/s. On a fast connection raise them, otherwise normal browsing will trigger alerts. If two processes are over the limit you are told about the heavier one. The same process will not alert again for 10 minutes.
 
 ## Tune it
 
@@ -55,8 +55,8 @@ Open `net-hog-watch.sh` and change the numbers at the top:
 
 ```bash
 WINDOW="${WINDOW:-10}"              # seconds to sample
-FLOOR_DOWN="${FLOOR_DOWN:-1048576}" # 1 MB/s
-FLOOR_UP="${FLOOR_UP:-512000}"      # 500 KB/s
+FLOOR_DOWN="${FLOOR_DOWN:-307200}"  # 300 KB/s
+FLOOR_UP="${FLOOR_UP:-204800}"      # 200 KB/s
 ```
 
 Only change the number after the `:-`. The cooldown is `COOLDOWN=600` further down. Changes take effect on the next run, no reinstall needed.

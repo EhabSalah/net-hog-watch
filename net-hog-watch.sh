@@ -4,8 +4,8 @@
 set -u
 
 WINDOW="${WINDOW:-10}"              # seconds to sample
-FLOOR_DOWN="${FLOOR_DOWN:-1048576}" # 1 MB/s
-FLOOR_UP="${FLOOR_UP:-512000}"      # 500 KB/s
+FLOOR_DOWN="${FLOOR_DOWN:-307200}"  # 300 KB/s
+FLOOR_UP="${FLOOR_UP:-204800}"      # 200 KB/s
 
 # Reads raw nettop output on stdin. Prints "NAME<TAB>IN<TAB>OUT" in bytes per
 # second for the heaviest process above a floor, or nothing.
