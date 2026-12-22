@@ -32,6 +32,38 @@ decide() {
   '
 }
 
+STATE_DIR="$HOME/Library/Application Support/net-hog-watch"
+COOLDOWN=600 # seconds before the same process can alert again
+
+fmt() {
+  if [ "$1" -lt 1048576 ]; then echo "$(( $1 / 1024 )) KB/s"
+  else awk -v x="$1" 'BEGIN { printf "%.1f MB/s", x / 1048576 }'
+  fi
+}
+
+hint() {
+  case "$1" in
+    nsurlsessiond|softwareupdated|mobileassetd)
+      echo " Apple download. Stop it: System Settings > General > Software Update." ;;
+  esac
+}
+
 case "${1:-}" in
   --decide) decide; exit 0 ;;
 esac
+
+RAW=$(nettop -P -d -J bytes_in,bytes_out -t external -L $((WINDOW + 1)) -s 1 2>/dev/null)
+LINE=$(printf '%s\n' "$RAW" | decide)
+[ -z "$LINE" ] && exit 0
+
+IFS=$'\t' read -r NAME BIN BOUT <<< "$LINE"
+STAMP="$STATE_DIR/$NAME"
+if [ -f "$STAMP" ] && [ $(( $(date +%s) - $(stat -f %m "$STAMP") )) -lt "$COOLDOWN" ]; then
+  exit 0
+fi
+mkdir -p "$STATE_DIR"
+touch "$STAMP"
+
+BODY="$NAME: $(fmt "$BIN") down, $(fmt "$BOUT") up.$(hint "$NAME")"
+osascript -e "display notification \"$BODY\" with title \"Network hog\"" >/dev/null 2>&1
+echo "$(date '+%F %T') $BODY"
