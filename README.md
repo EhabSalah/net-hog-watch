@@ -21,6 +21,25 @@ The first time a notification fires, macOS may ask whether Script Editor can sen
 
 It starts right away and again at every login. No dependencies, no sudo.
 
+## How to use it
+
+There is nothing to run day to day. After `install.sh` the tool starts at every login and works in the background:
+
+1. Every minute it samples network traffic for 10 seconds.
+2. Most of the time nothing is over the limit, so you see nothing.
+3. When one process goes over the limit, a "Network hog" notification appears in the top right corner with the process name and its rates.
+4. You decide what to do: quit the app, stop it in Activity Monitor, pause the update, or ignore it.
+5. The same process stays quiet for 10 minutes, then can alert again if it is still over the limit.
+
+To see a notification right away without waiting for a real hog, run it once by hand with the limits set to almost zero:
+
+```bash
+cd net-hog-watch
+FLOOR_DOWN=1 FLOOR_UP=1 bash net-hog-watch.sh
+```
+
+Within about 10 seconds you get a notification naming whatever is busiest at that moment. If no notification appears but a line is printed in the terminal, macOS is blocking the notification. Open System Settings > Notifications, find Script Editor, and allow notifications.
+
 ## What counts as a hog
 
 Every minute the tool samples network traffic for 10 seconds. A process is a hog when it averages more than:
